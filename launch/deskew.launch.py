@@ -63,6 +63,7 @@ def generate_launch_description():
         Node(
             package='rslidar_sdk', executable='rslidar_deskew_node',
             name='rslidar_deskew', output='screen',
+            respawn=True, respawn_delay=2.0,
             parameters=[{
                 'input_topic': ParameterValue(LaunchConfiguration('input_topic'), value_type=str),
                 'output_topic': ParameterValue(LaunchConfiguration('output_topic'), value_type=str),

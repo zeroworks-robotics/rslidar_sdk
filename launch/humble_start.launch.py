@@ -75,6 +75,8 @@ def launch_setup(context, *args, **kwargs):
             executable='rslidar_sdk_node',
             name='rslidar_sdk_node',
             output='screen',
+            respawn=True,
+            respawn_delay=2.0,
             parameters=[{'config_path': tmp.name}],
         ),
         Node(
@@ -83,6 +85,8 @@ def launch_setup(context, *args, **kwargs):
             executable='rslidar_ctrl_node',
             name='rslidar_ctrl_node',
             output='screen',
+            respawn=True,
+            respawn_delay=2.0,
             parameters=[{'config_path': tmp.name}],
         ),
     ]
