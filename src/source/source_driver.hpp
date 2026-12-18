@@ -191,12 +191,14 @@ inline void SourceDriver::stop()
   driver_ptr_->stop();
 
   to_exit_process_ = true;
-  point_cloud_process_thread_.join();
+  // stop() runs twice on shutdown (NodeManager::stop, then ~SourceDriver); joining an
+  // already-joined thread throws std::system_error and aborts the node (exit -6).
+  if (point_cloud_process_thread_.joinable()) point_cloud_process_thread_.join();
 #ifdef ENABLE_IMU_DATA_PARSE
-  imu_data_process_thread_.join();
+  if (imu_data_process_thread_.joinable()) imu_data_process_thread_.join();
 #endif
-  temperature_poll_thread_.join();
-  device_info_poll_thread_.join();
+  if (temperature_poll_thread_.joinable()) temperature_poll_thread_.join();
+  if (device_info_poll_thread_.joinable()) device_info_poll_thread_.join();
 }
 
 void SourceDriver::pollTemperature()
